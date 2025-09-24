@@ -1,6 +1,6 @@
 package com.project.payment.web;
 
-import com.project.payment.service.PaymentService;
+import com.project.payment.service.IPaymentService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,10 +14,10 @@ import java.net.URI;
 
 @Controller
 public class PaymentController {
-    private final PaymentService paymentService;
+    private final IPaymentService paymentService;
 
     @Autowired
-    public PaymentController(PaymentService paymentService) {
+    public PaymentController(IPaymentService paymentService) {
         this.paymentService = paymentService;
     }
 

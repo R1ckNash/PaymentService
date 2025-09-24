@@ -1,10 +1,12 @@
-package com.project.payment.service;
+package com.project.payment.service.impl;
 
 import com.project.payment.client.PaymentApiClient;
 import com.project.payment.domain.Currency;
 import com.project.payment.domain.PaymentResponse;
 import com.project.payment.domain.PaymentType;
 import com.project.payment.exception.PaymentException;
+import com.project.payment.service.IPaymentService;
+import com.project.payment.service.IPaymentValidationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,12 +14,14 @@ import java.math.BigDecimal;
 import java.net.URI;
 
 @Service
-public class PaymentService {
+public class PaymentService implements IPaymentService {
     private final PaymentApiClient client;
+    private final IPaymentValidationService validationService;
 
     @Autowired
-    public PaymentService(PaymentApiClient client) {
+    public PaymentService(PaymentApiClient client, IPaymentValidationService validationService) {
         this.client = client;
+        this.validationService = validationService;
     }
 
     public URI createPaymentCheckoutUrl(BigDecimal amount, String referenceId) {
@@ -35,15 +39,8 @@ public class PaymentService {
     }
 
     private String getPaymentRedirectUrl(PaymentResponse payment) {
-        validatePayment(payment);
+        validationService.validatePayment(payment);
         return payment.result().redirectUrl();
     }
 
-    private void validatePayment(PaymentResponse payment) {
-        var result = payment != null ? payment.result() : null;
-        var redirectUrl = result != null ? result.redirectUrl() : null;
-        if (redirectUrl == null || redirectUrl.isBlank()) {
-            throw new PaymentException("Empty redirectUrl");
-        }
-    }
 }

@@ -1,6 +1,6 @@
 package com.project.payment;
 
-import com.project.payment.service.PaymentService;
+import com.project.payment.service.IPaymentService;
 import com.project.payment.web.PaymentController;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +22,7 @@ class PaymentControllerTest {
     @Autowired
     MockMvc mvc;
     @MockBean
-    PaymentService paymentService;
+    IPaymentService paymentService;
 
     @Test
     void invalidInput_showsValidationErrors() throws Exception {
