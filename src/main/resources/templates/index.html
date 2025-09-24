@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; }
+        form { display: grid; gap: 12px; }
+        .error { color: #b00020; font-size: 0.9rem; }
+        .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        input, button { font-size: 1rem; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Payment deposit</h1>
+    <form th:action="@{/pay}" method="post" th:object="${form}">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="0.01" step="0.01"
+               th:field="*{amount}" placeholder="Example: 9.99"
+               inputmode="decimal" lang="en" />
+        <div class="error" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></div>
+
+        <label for="referenceId">Client reference id</label>
+        <input id="referenceId" type="text" th:field="*{referenceId}" placeholder="Example: user-123" />
+        <div class="error" th:if="${#fields.hasErrors('referenceId')}" th:errors="*{referenceId}"></div>
+        <button type="submit">Pay</button>
+    </form>
+</div>
+</body>
+</html>

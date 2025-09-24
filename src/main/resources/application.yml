@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: payment
+
+server:
+  port: 8080
+
+payment:
+  api:
+    url: copy your url
+    bearer-token: copy your token
+
+logging:
+  level:
+    com.project.payment: DEBUG
